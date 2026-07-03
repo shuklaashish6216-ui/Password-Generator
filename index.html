@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Password Generator</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      width: 350px;
+      color: #fff;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 15px 0;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    input::placeholder {
+      color: #ddd;
+    }
+    .options {
+      text-align: left;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      margin: 6px 0;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 8px;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+    }
+    .strength {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 Password Generator</h2>
+    <input type="text" id="password" placeholder="Your Password" readonly>
+    
+    <div class="options">
+      <label>Password Length: <input type="number" id="length" value="12" min="6" max="20"></label>
+      <label><input type="checkbox" id="uppercase" checked> Include Uppercase</label>
+      <label><input type="checkbox" id="lowercase" checked> Include Lowercase</label>
+      <label><input type="checkbox" id="numbers" checked> Include Numbers</label>
+      <label><input type="checkbox" id="symbols" checked> Include Symbols</label>
+    </div>
+
+    <button onclick="generatePassword()">Generate</button>
+    <button onclick="copyPassword()">Copy</button>
+    <div class="strength" id="strength"></div>
+  </div>
+
+  <script>
+    function generatePassword() {
+      const length = document.getElementById("length").value;
+      const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const lowercase = "abcdefghijklmnopqrstuvwxyz";
+      const numbers = "0123456789";
+      const symbols = "!@#$%^&*()_+[]{}<>?/|";
+
+      let chars = "";
+      if (document.getElementById("uppercase").checked) chars += uppercase;
+      if (document.getElementById("lowercase").checked) chars += lowercase;
+      if (document.getElementById("numbers").checked) chars += numbers;
+      if (document.getElementById("symbols").checked) chars += symbols;
+
+      let password = "";
+      for (let i = 0; i < length; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+
+      document.getElementById("password").value = password;
+      checkStrength(password);
+    }
+
+    function copyPassword() {
+      const passwordField = document.getElementById("password");
+      passwordField.select();
+      document.execCommand("copy");
+      alert("✅ Password copied to clipboard!");
+    }
+
+    function checkStrength(password) {
+      let strength = "Weak";
+      if (password.length >= 12 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) {
+        strength = "Strong 💪";
+      } else if (password.length >= 8) {
+        strength = "Medium ⚡";
+      }
+      document.getElementById("strength").innerText = "Strength: " + strength;
+    }
+  </script>
+</body>
+</html>
